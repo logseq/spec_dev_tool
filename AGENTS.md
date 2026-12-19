@@ -1,4 +1,4 @@
-- Use OCaml 5.5.2 from the fixed Logseq OCaml toolchain described in `README.md` and `toolchain.env` when building the CLI tool for agent-assisted software development.
+- Use OCaml 5.5.2 from the toolchain declared in `dune-project` when building the CLI tool for agent-assisted software development.
 - MUST not use magic methods to cast types
 - `docs/agent_doc_format.md` 中描述了agent doc 的路径格式，内容格式，以及lifecycle，class分类
 - Use `spec-dev-tool` to manage agent decision documents. Run `spec-dev-tool --help` and follow its `AGENT WORKFLOW`.
