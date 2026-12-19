@@ -5,6 +5,9 @@ root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 . "$root/toolchain.env"
 
 fail=0
+clean() {
+  env -u CLICOLOR_FORCE -u OPAMCOLOR NO_COLOR=1 CLICOLOR=0 OPAMCOLOR=never "$@"
+}
 check() {
   if [ "$2" != "$3" ]; then
     printf '%s\n' "toolchain check FAILED: $1 is '${3:-missing}', expected '$2'" >&2
@@ -16,21 +19,21 @@ need() {
 }
 
 need opam
-check "opam CLI" "$OPAM_CLIENT_VERSION" "$(opam --version)"
+check "opam CLI" "$OPAM_CLIENT_VERSION" "$(clean opam --version)"
 need ocamlc
-check "OCaml compiler" "$OCAML_COMPILER_VERSION" "$(ocamlc -version)"
+check "OCaml compiler" "$OCAML_COMPILER_VERSION" "$(clean ocamlc -version)"
 need dune
-check "Dune" "$DUNE_VERSION" "$(dune --version)"
+check "Dune" "$DUNE_VERSION" "$(clean dune --version)"
 if [ -n "${MELANGE_VERSION:-}" ]; then
   need melc
-  check "Melange" "Melange $MELANGE_VERSION" "$(melc --version | sed 's/ (Using OCaml:.*//')"
+  check "Melange" "Melange $MELANGE_VERSION" "$(clean melc --version | sed 's/ (Using OCaml:.*//')"
 fi
 if [ -n "${JS_OF_OCAML_VERSION:-}" ]; then
   need js_of_ocaml
-  check "js_of_ocaml" "$JS_OF_OCAML_VERSION" "$(js_of_ocaml --version)"
+  check "js_of_ocaml" "$JS_OF_OCAML_VERSION" "$(clean js_of_ocaml --version)"
 fi
 
-installed=$(opam list --installed --short --columns=name,version --color=never)
+installed=$(clean opam list --installed --short --columns=name,version --color=never)
 pkg() { printf '%s\n' "$installed" | awk -v n="$1" '$1 == n {print $2; exit}'; }
 check_pkg() { check "opam package $1" "$2" "$(pkg "$1")"; }
 check_pkg ocaml "$OCAML_COMPILER_VERSION"
