@@ -6,7 +6,7 @@ through their lifecycle.
 
 ## Install
 
-Requirements: OCaml 5.5.2, Dune 3.24.2, opam 2.6.1, and Git.
+Requirements: OCaml 5.5.2, opam 2.6.1, Dune 3.24.2, and Git. Package versions are pinned in `dune-project`.
 
 ```sh
 opam switch create . ocaml-base-compiler.5.5.2

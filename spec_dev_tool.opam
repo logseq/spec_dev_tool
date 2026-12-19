@@ -4,8 +4,8 @@ synopsis: "CLI tools for agent-assisted software development"
 maintainer: ["spec_dev_tool maintainers"]
 authors: ["spec_dev_tool contributors"]
 depends: [
+  "dune" {>= "3.23"}
   "ocaml" {= "5.5.2"}
-  "dune" {>= "3.23" & = "3.24.2"}
   "odoc" {with-doc}
 ]
 build: [
