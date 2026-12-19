@@ -10,5 +10,4 @@
  (maintainers "spec_dev_tool maintainers")
  (authors "spec_dev_tool contributors")
  (depends
-  (ocaml (>= 5.1))
-  (dune (>= 3.23))))
+  (ocaml (= 5.5.2))))

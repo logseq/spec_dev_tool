@@ -6,13 +6,10 @@ through their lifecycle.
 
 ## Install
 
-Requirements: OCaml 5.1 or newer, Dune 3.23 or newer, opam, and Git.
-
-The following example creates a local OCaml 5.1.1 switch. Any newer OCaml
-version is also supported.
+Requirements: OCaml 5.5.2, opam 2.6.1, Dune 3.24.2, and Git. Package versions are pinned in `dune-project`.
 
 ```sh
-opam switch create . 5.1.1
+opam switch create . ocaml-base-compiler.5.5.2
 eval "$(opam env)"
 opam install .
 ```
